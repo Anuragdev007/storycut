@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StoryCut – Free Reddit Story & Fake Text Video Maker (no credits)</title>
+<meta name="description" content="Make Reddit story and fake text message videos for Shorts, TikTok and Reels in your browser. AI voice, word-by-word captions, gameplay background. Free, no sign-up, no credits.">
+<meta property="og:title" content="StoryCut – Reddit story & fake text video maker">
+<meta property="og:description" content="AI voice + word-by-word captions + background, right in your browser. Free, no credits.">
+<style>
+:root{--bg:#0e0e13;--panel:#17171f;--line:#2a2a37;--txt:#ececf3;--mut:#9a9ab0;--acc:#ff5c38;--acc2:#ffd23f;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--acc2)}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.5px}.logo b{color:var(--acc)}
+header .tag{color:var(--mut)}
+header .sp{flex:1}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:14px}
+.btn.sec{background:#2a2a37;color:var(--txt)}
+.btn.y{background:var(--acc2);color:#111}
+.btn:disabled{opacity:.5;cursor:default}
+.hero{padding:22px 18px 8px;max-width:1180px;margin:0 auto}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,3.4vw,34px);line-height:1.15}
+.hero p{margin:0;color:var(--mut);max-width:760px}
+main{display:grid;grid-template-columns:minmax(300px,1fr) 380px;gap:18px;padding:16px 18px;max-width:1180px;margin:0 auto}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+label{display:block;color:var(--mut);font-size:12px;margin:8px 0 4px}
+input,textarea,select{width:100%;background:#0f0f15;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px;font:inherit}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:#0f0f15;color:var(--txt);font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.prev{position:sticky;top:10px}
+canvas{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;display:block}
+.small{font-size:12px;color:var(--mut)}
+.bar{height:8px;background:#2a2a37;border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--acc2)}
+#status{min-height:18px;margin-top:8px}
+.pro{border-color:#5a3d1a;background:linear-gradient(180deg,#221a12,#17171f)}
+.pro ul{margin:6px 0 10px;padding-left:18px}
+.faq{max-width:1180px;margin:0 auto;padding:0 18px 40px;color:var(--mut)}
+.faq h2{color:var(--txt);font-size:18px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">story<b>cut</b></div><div class="tag">Reddit story & fake text videos, made in your browser</div><div class="sp"></div><a class="btn y" id="wlTop" href="#pro">Lifetime deal – join the waitlist</a></header>
+<section class="hero">
+<h1>Free Reddit story & fake text video maker</h1>
+<p>Paste a story or a chat, pick a voice and a background, and export a ready-to-post 9:16 video with AI narration and word-by-word captions. Everything runs on your computer: no sign-up, no credits, no uploads.</p>
+</section>
+<main>
+<div>
+  <div class="card">
+    <div class="tabs"><button data-m="reddit" class="on">Reddit story</button><button data-m="chat">Fake text chat</button></div>
+    <div id="mReddit">
+      <div class="row"><div><label>Subreddit</label><input id="sub" value="AmItheAsshole"></div><div><label>Username</label><input id="user" value="throwaway_8812"></div></div>
+      <label>Title (read first, shown on the post card)</label><input id="title" value="AITA for refusing to give my sister the money I saved for my trip?">
+      <label>Story</label><textarea id="body">I have been saving for two years to visit Japan. Last week my sister asked me to lend her all of it for a car. I said no, and now my whole family is calling me selfish. The thing is, she still owes me money from last year. So I told her she can have the trip money the day she pays back the first loan. She stopped talking to me.</textarea>
+      <div class="row"><div><label>Upvotes</label><input id="ups" value="24.6k"></div><div><label>Comments</label><input id="coms" value="3.1k"></div></div>
+    </div>
+    <div id="mChat" class="hide">
+      <label>Contact name (top of the phone)</label><input id="contact" value="Mom">
+      <label>Messages – one per line. Start with <b>Me:</b> for your side, anything else is the other person.</label>
+      <textarea id="chat">Mom: did you eat the cake in the fridge??
+Me: what cake
+Mom: the one that said DO NOT EAT
+Me: i thought that was a suggestion
+Mom: it was for your cousin's wedding
+Me: ...how many people were invited
+Mom: 120
+Me: i'm moving out</textarea>
+      <label><input type="checkbox" id="fiction" checked style="width:auto"> Add a small "fictional" label (recommended)</label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Voice</h3>
+    <div class="row"><div><label>Narrator</label><select id="voice"></select></div><div><label>Second voice (chat)</label><select id="voice2"></select></div></div>
+    <div class="row"><div><label>Speed</label><select id="speed"><option value="1">1.0×</option><option value="1.1" selected>1.1×</option><option value="1.25">1.25×</option></select></div><div><label>&nbsp;</label><button class="btn sec" id="loadV" style="width:100%">Load AI voice</button></div></div>
+    <p class="small" id="vInfo">The AI voice (Kokoro, open source) downloads once (~90 MB) and then works offline. Without it you get a captions-only video.</p>
+    <div class="bar"><i id="vBar"></i></div>
+  </div>
+  <div class="card">
+    <h3>Background & captions</h3>
+    <label>Background</label>
+    <select id="bg"><option value="run">Neon runner (built in)</option><option value="blocks">Satisfying blocks (built in)</option><option value="blobs">Lava lamp (built in)</option><option value="file">My own clip (gameplay etc.)…</option></select>
+    <input type="file" id="bgFile" accept="video/*" class="hide">
+    <div class="row"><div><label>Caption colour</label><select id="capCol"><option value="#ffd23f">Yellow</option><option value="#3ddc97">Green</option><option value="#ff5c38">Orange</option><option value="#ffffff">White</option></select></div><div><label>Words on screen</label><select id="chunk"><option value="1">1</option><option value="3" selected>3</option></select></div></div>
+  </div>
+</div>
+<div class="prev">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="row" style="margin-top:10px"><button class="btn sec" id="play">▶ Preview</button><button class="btn" id="exp">Export MP4</button></div>
+  <div class="bar"><i id="eBar"></i></div>
+  <div id="status" class="small"></div>
+  <p class="small">Export records in real time (a 40 s video takes about 40 s). Free videos are up to 60 s and carry a small "Made with StoryCut" mark.</p>
+  <div class="card pro" id="pro">
+    <h3>StoryCut Lifetime – coming soon</h3>
+    <ul class="small" style="color:var(--txt)">
+      <li>No watermark, videos up to 3 minutes</li>
+      <li>20+ voices and more caption styles</li>
+      <li>Auto "Part 1 / Part 2" splitter</li>
+      <li>Pay once. No credits, no subscription</li>
+    </ul>
+    <p class="small">Launch price <b style="color:var(--acc2)">$19 once</b> for the first 50 people on the waitlist (later $29).</p>
+    <a class="btn y" id="wl" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener">Join the waitlist (free)</a>
+  </div>
+</div>
+</main>
+<section class="faq">
+<h2>FAQ</h2>
+<p><b>Is it really free?</b> Yes. The free version has no limit on how many videos you make. Lifetime removes the watermark and adds longer videos and more voices.</p>
+<p><b>Do my files get uploaded?</b> No. The voice, captions and video are all made in your browser. Your story and clips never leave your computer.</p>
+<p><b>Can I monetise these videos?</b> That depends on each platform. YouTube limits mass-produced, repetitive narrated stories, so write or rewrite your own stories and change formats. Only use stories and gameplay you have the right to use.</p>
+<p><b>Which browser?</b> Chrome or Edge on a computer works best. Phones work, but the first voice download is large.</p>
+</section>
+<script type="module">
+const WAITLIST_URL = ''; // set to the Gumroad waitlist product link
+const MAX_FREE = 60, W = 1080, H = 1920, FPS = 30;
+const $ = id => document.getElementById(id);
+const cv = $('cv'), g = cv.getContext('2d');
+let mode = 'reddit', tts = null, ttsLoading = null, actx = null, tl = null, playing = null, bgVid = null, busy = false;
+window.__sc = { get tl() { return tl; } };
+$('wl').href = WAITLIST_URL || '#pro'; if (!WAITLIST_URL) { $('wl').textContent = 'Waitlist opens soon'; }
+const VOICES = [['af_heart', 'Heart (US, female)'], ['am_michael', 'Michael (US, male)'], ['af_bella', 'Bella (US, female)'], ['am_fenrir', 'Fenrir (US, male)'], ['bf_emma', 'Emma (UK, female)'], ['bm_george', 'George (UK, male)']];
+for (const [id, nm] of VOICES) { for (const s of ['voice', 'voice2']) { const o = document.createElement('option'); o.value = id; o.textContent = nm; $(s).append(o); } }
+$('voice2').value = 'am_michael';
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); if (playing) { playing.stop(); playing = null; $('play').textContent = '▶ Preview'; } mode = b.dataset.m; $('mReddit').classList.toggle('hide', mode !== 'reddit'); $('mChat').classList.toggle('hide', mode !== 'chat'); tl = null; drawStill(); });
+const status = t => { $('status').textContent = t; };
+
+// ---------- voice ----------
+async function loadVoice() {
+  if (tts) return tts; if (ttsLoading) return ttsLoading;
+  $('loadV').disabled = true; $('vInfo').textContent = 'Downloading the AI voice… (one time)';
+  ttsLoading = (async () => {
+    const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+    const seen = {};
+    const m = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'wasm', progress_callback: p => { if (p.status === 'progress' && p.total) { seen[p.file] = [p.loaded, p.total]; const v = Object.values(seen), l = v.reduce((a, x) => a + x[0], 0), t = v.reduce((a, x) => a + x[1], 0); $('vBar').style.width = (100 * l / t).toFixed(1) + '%'; } } });
+    tts = m; $('vBar').style.width = '100%'; $('vInfo').textContent = 'AI voice ready. It stays cached for next time.'; $('loadV').textContent = 'Voice loaded ✓'; tl = null; return m;
+  })().catch(e => { console.error(e); ttsLoading = null; $('loadV').disabled = false; $('vInfo').textContent = 'Could not load the AI voice (' + e.message + '). You can still export a captions-only video.'; return null; });
+  return ttsLoading;
+}
+$('loadV').onclick = loadVoice;
+
+// ---------- script -> segments ----------
+const sentences = t => (t.replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]*["')\]]*/g) || []).map(s => s.trim()).filter(Boolean);
+function script() {
+  if (mode === 'reddit') {
+    const segs = [{ kind: 'title', text: $('title').value.trim(), voice: $('voice').value }];
+    for (const s of sentences($('body').value)) segs.push({ kind: 'line', text: s, voice: $('voice').value });
+    return segs.filter(s => s.text);
+  }
+  const msgs = $('chat').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^([^:]{1,24}):\s*(.*)$/); const who = m ? m[1].trim() : 'Them', text = m ? m[2] : l; const me = /^me$/i.test(who); return { kind: 'msg', me, who, text, voice: me ? $('voice2').value : $('voice').value }; });
+  return msgs.filter(m => m.text);
+}
+const estDur = t => Math.max(.7, t.split(/\s+/).length * .36 + .2);
+const SR = 24000;
+function ding(buf, at) { for (let i = 0; i < SR * .12; i++) { const t = i / SR, k = Math.floor(at * SR) + i; if (k < buf.length) buf[k] += Math.sin(2 * Math.PI * (t < .05 ? 1318 : 1760) * t) * .18 * Math.exp(-t * 30); } }
+async function build(onProg) {
+  const segs = script(), spd = +$('speed').value, gap = mode === 'chat' ? .35 : .18; const parts = []; let t = .3;
+  for (let i = 0; i < segs.length; i++) {
+    const s = segs[i]; let pcm = null, d;
+    if (tts) { const a = await tts.generate(s.text, { voice: s.voice, speed: spd }); pcm = a.audio; d = pcm.length / a.sampling_rate; }
+    else d = estDur(s.text) / spd;
+    const words = s.text.split(/\s+/).filter(Boolean), wl = words.map(w => w.replace(/[^\w']/g, '').length + 2), tot = wl.reduce((a, b) => a + b, 0); let acc = 0;
+    const wt = words.map((w, k) => { const a = t + d * acc / tot; acc += wl[k]; return { w, a, b: t + d * acc / tot }; });
+    parts.push(Object.assign({}, s, { a: t, b: t + d, pcm, words: wt })); t += d + gap; onProg && onProg((i + 1) / segs.length);
+    if (t > MAX_FREE) { status(`Free videos stop at ${MAX_FREE} s – the rest was cut. Lifetime allows up to 3 min.`); break; }
+  }
+  const dur = Math.min(MAX_FREE, t + .6), buf = new Float32Array(Math.ceil(dur * SR));
+  for (const p of parts) { if (p.pcm) buf.set(p.pcm.subarray(0, Math.max(0, Math.min(p.pcm.length, buf.length - Math.floor(p.a * SR)))), Math.floor(p.a * SR)); if (p.kind === 'msg') ding(buf, Math.max(0, p.a - .2)); }
+  return { parts, dur, buf, mode, voiced: !!tts };
+}
+
+// ---------- backgrounds ----------
+$('bg').onchange = () => { if ($('bg').value === 'file') $('bgFile').click(); else drawStill(); };
+$('bgFile').onchange = () => { const f = $('bgFile').files[0]; if (!f) return; bgVid = document.createElement('video'); bgVid.src = URL.createObjectURL(f); bgVid.muted = true; bgVid.loop = true; bgVid.playsInline = true; bgVid.oncanplay = () => drawStill(); };
+let rnd = 1; const R = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+function bg(t) {
+  const k = $('bg').value;
+  if (k === 'file' && bgVid && bgVid.videoWidth) { const s = Math.max(W / bgVid.videoWidth, H / bgVid.videoHeight), w = bgVid.videoWidth * s, h = bgVid.videoHeight * s; g.drawImage(bgVid, (W - w) / 2, (H - h) / 2, w, h); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, 0, W, H); return; }
+  if (k === 'blocks') { g.fillStyle = '#1b1530'; g.fillRect(0, 0, W, H); rnd = 7; for (let i = 0; i < 60; i++) { const col = ['#ff5c38', '#ffd23f', '#3ddc97', '#4cc9f0', '#b06cff'][i % 5], x = (i * 173) % 10 * 108, sp = 260 + R() * 240, ph = R() * 9, y = ((t + ph) * sp) % (H + 300) - 150, r = (t * 1.3 + ph) % 6.28; g.save(); g.translate(x + 54, y); g.rotate(r); g.fillStyle = col; g.fillRect(-44, -44, 88, 88); g.strokeStyle = '#0006'; g.lineWidth = 8; g.strokeRect(-44, -44, 88, 88); g.restore(); } return; }
+  if (k === 'blobs') { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#2b0f3a'); gr.addColorStop(1, '#0f2a3a'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.filter = 'blur(40px)'; for (let i = 0; i < 7; i++) { g.fillStyle = ['#ff5c38aa', '#ffd23f99', '#b06cffaa', '#3ddc9799'][i % 4]; g.beginPath(); g.arc(W / 2 + Math.sin(t * .4 + i * 1.7) * 380, H / 2 + Math.cos(t * .3 + i * 2.3) * 700, 170 + 60 * Math.sin(t + i), 0, 7); g.fill(); } g.filter = 'none'; return; }
+  // neon runner: perspective grid + runner bouncing over obstacles
+  g.fillStyle = '#0b0820'; g.fillRect(0, 0, W, H); const hz = H * .52;
+  const sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, '#120a35'); sky.addColorStop(1, '#ff3d7f55'); g.fillStyle = sky; g.fillRect(0, 0, W, hz);
+  g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(W / 2, hz - 40, 170, Math.PI, 0); g.fill();
+  g.strokeStyle = '#ff3d7f'; g.lineWidth = 4; for (let i = -12; i <= 12; i++) { g.beginPath(); g.moveTo(W / 2 + i * 40, hz); g.lineTo(W / 2 + i * 420, H); g.stroke(); }
+  for (let i = 0; i < 14; i++) { const z = ((i + t * 1.6) % 14) / 14, y = hz + (H - hz) * z * z; g.globalAlpha = z; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } g.globalAlpha = 1;
+  const ph = (t * 1.6) % 1, jump = Math.sin(ph * Math.PI) * 220, by = H * .86 - jump, ox = W * .5 + (1 - ph) * 600 - 300;
+  g.fillStyle = '#4cc9f0'; g.fillRect(ox - 40, H * .86 - 80, 80, 80);
+  g.fillStyle = '#3ddc97'; g.beginPath(); g.arc(W * .3, by - 50, 50, 0, 7); g.fill();
+}
+
+// ---------- overlays ----------
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function wrap(text, maxW, font) { g.font = font; const out = []; let line = ''; for (const w of text.split(/\s+/)) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+function redditCard(alpha, scale) {
+  const x = 90, w = W - 180, f = '800 54px Arial', lines = wrap($('title').value, w - 80, f), h = 230 + lines.length * 66;
+  const y = H * .38 - h / 2; g.save(); g.globalAlpha = alpha; g.translate(W / 2, H * .38); g.scale(scale, scale); g.translate(-W / 2, -H * .38);
+  g.fillStyle = '#fff'; rr(x, y, w, h, 34); g.fill();
+  g.fillStyle = '#ff4500'; g.beginPath(); g.arc(x + 76, y + 76, 40, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '900 40px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('r/', x + 76, y + 78);
+  g.textAlign = 'left'; g.fillStyle = '#111'; g.font = '800 34px Arial'; g.fillText('r/' + $('sub').value, x + 134, y + 62); g.fillStyle = '#777'; g.font = '500 28px Arial'; g.fillText('u/' + $('user').value, x + 134, y + 100);
+  g.fillStyle = '#111'; g.font = f; g.textBaseline = 'top'; lines.forEach((l, i) => g.fillText(l, x + 40, y + 140 + i * 66));
+  g.fillStyle = '#777'; g.font = '700 30px Arial'; g.textBaseline = 'middle'; g.fillText('▲ ' + $('ups').value + '      💬 ' + $('coms').value, x + 40, y + h - 46);
+  g.restore();
+}
+function captions(T, parts) {
+  const p = parts.find(q => q.kind === 'line' && T >= q.a && T < q.b + .15); if (!p) return;
+  const n = +$('chunk').value; let k = p.words.findIndex(w => T < w.b); if (k < 0) k = p.words.length - 1;
+  const s = Math.floor(k / n) * n, grp = p.words.slice(s, s + n);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; let size = n === 1 ? 130 : 100; g.font = `900 ${size}px Arial`;
+  const txt = grp.map(w => w.w.toUpperCase()).join(' '); while (g.measureText(txt).width > W - 120 && size > 50) { size -= 6; g.font = `900 ${size}px Arial`; }
+  const tw = g.measureText(txt).width; let cx = W / 2 - tw / 2; const y = H * .5;
+  for (let i = 0; i < grp.length; i++) { const wd = grp[i].w.toUpperCase() + (i < grp.length - 1 ? ' ' : ''), ww = g.measureText(wd).width, on = s + i === k; const pop = on ? 1 + .08 * Math.max(0, 1 - (T - grp[i].a) * 8) : 1;
+    g.save(); g.translate(cx + ww / 2, y); g.scale(pop, pop); g.lineWidth = size * .18; g.lineJoin = 'round'; g.strokeStyle = '#000'; g.strokeText(wd.trim(), 0, 0); g.fillStyle = on ? $('capCol').value : '#fff'; g.fillText(wd.trim(), 0, 0); g.restore(); cx += ww; }
+}
+function phone(T, parts) {
+  const px = 110, py = 230, pw = W - 220, ph = H - 520; g.fillStyle = '#111'; rr(px - 14, py - 14, pw + 28, ph + 28, 70); g.fill(); g.fillStyle = '#fff'; rr(px, py, pw, ph, 58); g.fill();
+  g.save(); rr(px, py, pw, ph, 58); g.clip();
+  g.fillStyle = '#f3f3f6'; g.fillRect(px, py, pw, 190); g.fillStyle = '#c7c7d1'; g.beginPath(); g.arc(W / 2, py + 80, 46, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 44px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(($('contact').value[0] || '?').toUpperCase(), W / 2, py + 82);
+  g.fillStyle = '#111'; g.font = '600 32px Arial'; g.fillText($('contact').value, W / 2, py + 155);
+  const shown = parts.filter(p => p.kind === 'msg' && T >= p.a - .2); const f = '500 44px Arial', maxB = pw * .68; const bubbles = shown.map(p => { const ls = wrap(p.text, maxB - 60, f); g.font = f; return { p, ls, bw: Math.min(maxB, Math.max(...ls.map(l => g.measureText(l).width)) + 60), bh: ls.length * 56 + 34 }; });
+  let total = bubbles.reduce((a, b) => a + b.bh + 18, 0); const area = ph - 230; let y = py + 210 + Math.min(0, area - total);
+  for (const b of bubbles) { const pop = Math.min(1, (T - b.p.a + .2) * 6), bx = b.p.me ? px + pw - 30 - b.bw : px + 30; if (y + b.bh > py + 190) { g.save(); g.translate(bx + (b.p.me ? b.bw : 0), y + b.bh); g.scale(pop, pop); g.translate(-(bx + (b.p.me ? b.bw : 0)), -(y + b.bh)); g.fillStyle = b.p.me ? '#1e8bff' : '#e6e6ec'; rr(bx, y, b.bw, b.bh, 34); g.fill(); g.fillStyle = b.p.me ? '#fff' : '#111'; g.font = f; g.textAlign = 'left'; g.textBaseline = 'top'; b.ls.forEach((l, i) => g.fillText(l, bx + 30, y + 18 + i * 56)); g.restore(); } y += b.bh + 18; }
+  g.restore();
+  if ($('fiction').checked) { g.fillStyle = 'rgba(0,0,0,.55)'; rr(W / 2 - 150, H - 250, 300, 54, 27); g.fill(); g.fillStyle = '#fff'; g.font = '700 28px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('fictional story', W / 2, H - 223); }
+}
+function mark() { const l1 = 'Made with StoryCut'; g.font = '800 30px Arial'; const bw = g.measureText(l1).width + 40; g.fillStyle = 'rgba(0,0,0,.45)'; rr(W - 30 - bw, 40, bw, 56, 16); g.fill(); g.fillStyle = 'rgba(255,255,255,.88)'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(l1, W - 50, 69); }
+function frame(T, d) {
+  bg(T);
+  if (d.mode === 'reddit') { const t0 = d.parts[0]; if (t0 && t0.kind === 'title' && T < t0.b + .25) { const inA = Math.min(1, T * 4), out = Math.max(0, Math.min(1, (t0.b + .25 - T) * 4)); redditCard(Math.min(inA, out), .9 + .1 * Math.min(1, T * 4)); } else captions(T, d.parts); }
+  else phone(T, d.parts);
+  g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, H - 14, W, 14); g.fillStyle = $('capCol').value; g.fillRect(0, H - 14, W * Math.min(1, T / d.dur), 14);
+  mark();
+}
+function drawStill() { const segs = script(); let t = .3; const parts = segs.map(s => { const d = estDur(s.text), ws = s.text.split(/\s+/).map((w, k, a) => ({ w, a: t + d * k / a.length, b: t + d * (k + 1) / a.length })); const p = Object.assign({}, s, { a: t, b: t + d, words: ws }); t += d + .2; return p; }); frame(mode === 'reddit' ? .6 : 99, { parts, dur: t, mode }); }
+['title', 'sub', 'user', 'ups', 'coms', 'chat', 'contact', 'body', 'capCol', 'fiction'].forEach(id => $(id).addEventListener('input', () => { tl = null; if (!playing) drawStill(); }));
+['voice', 'voice2', 'speed', 'chunk'].forEach(id => $(id).addEventListener('change', () => { tl = null; }));
+
+// ---------- play / export ----------
+async function ensureTl() {
+  if (tl) return tl; status(tts ? 'Generating the voice…' : 'Building the video (captions only – load the AI voice for narration)…');
+  tl = await build(p => { $('eBar').style.width = (p * 100).toFixed(0) + '%'; }); return tl;
+}
+function run(d, onEnd, rec) {
+  actx = actx || new AudioContext(); const ab = actx.createBuffer(1, d.buf.length, SR); ab.copyToChannel(d.buf, 0);
+  const src = actx.createBufferSource(); src.buffer = ab; src.connect(actx.destination); let dest = null; if (rec) { dest = actx.createMediaStreamDestination(); src.connect(dest); }
+  if (bgVid && $('bg').value === 'file') { bgVid.currentTime = 0; bgVid.play(); }
+  const t0 = actx.currentTime + .05; src.start(t0); let stop = false;
+  const loop = () => { if (stop) return; const T = actx.currentTime - t0; frame(Math.max(0, T), d); $('eBar').style.width = Math.min(100, 100 * T / d.dur).toFixed(1) + '%'; if (T >= d.dur) { stop = true; onEnd(); return; } requestAnimationFrame(loop); };
+  // rAF pauses in background tabs: keep drawing with a timer while hidden
+  const iv = setInterval(() => { if (document.hidden && !stop) { const T = actx.currentTime - t0; frame(Math.max(0, T), d); if (T >= d.dur) { stop = true; onEnd(); } } }, 1000 / FPS);
+  requestAnimationFrame(loop); return { dest, stop: () => { stop = true; clearInterval(iv); try { src.stop(); } catch (e) {} if (bgVid) bgVid.pause(); }, clear: () => clearInterval(iv) };
+}
+$('play').onclick = async () => {
+  if (busy) return; if (playing) { playing.stop(); playing = null; $('play').textContent = '▶ Preview'; drawStill(); return; }
+  busy = true; const d = await ensureTl(); busy = false; status(''); $('play').textContent = '■ Stop';
+  playing = run(d, () => { playing.clear(); playing = null; $('play').textContent = '▶ Preview'; });
+};
+$('exp').onclick = async () => {
+  if (busy) return; if (playing) { playing.stop(); playing = null; $('play').textContent = '▶ Preview'; }
+  busy = true; $('exp').disabled = true; $('play').disabled = true;
+  try {
+    const d = await ensureTl(); status('Recording… keep this tab open.');
+    const vs = cv.captureStream(FPS); let h; const done = new Promise(r => { h = run(d, r, true); });
+    const stream = new MediaStream([...vs.getVideoTracks(), ...h.dest.stream.getAudioTracks()]);
+    const types = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']; const type = types.find(t => MediaRecorder.isTypeSupported(t));
+    const mr = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8e6 }); const chunks = []; mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const stopped = new Promise(r => mr.onstop = r); mr.start(500); await done; h.clear(); await new Promise(r => setTimeout(r, 300)); mr.stop(); await stopped;
+    const blob = new Blob(chunks, { type: type.split(';')[0] }), url = URL.createObjectURL(blob), ext = type.includes('mp4') ? 'mp4' : 'webm';
+    window.__lastExport = { url, size: blob.size, type: blob.type };
+    const a = document.createElement('a'); a.href = url; a.download = `storycut_${Date.now()}.${ext}`; document.body.append(a); a.click(); a.remove();
+    status(`Done – ${(blob.size / 1e6).toFixed(1)} MB ${ext.toUpperCase()} saved. Remove the watermark with StoryCut Lifetime.`);
+  } catch (e) { console.error(e); status('Export failed: ' + e.message); }
+  busy = false; $('exp').disabled = false; $('play').disabled = false;
+};
+drawStill();
+</script>
+</body>
+</html>
