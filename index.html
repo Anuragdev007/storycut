@@ -135,9 +135,36 @@ async function loadVoice() {
   if (tts) return tts; if (ttsLoading) return ttsLoading;
   $('loadV').disabled = true; $('vInfo').textContent = 'Downloading the AI voice… (one time)';
   ttsLoading = (async () => {
-    const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
-    const seen = {};
-    const m = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'wasm', progress_callback: p => { if (p.status === 'progress' && p.total) { seen[p.file] = [p.loaded, p.total]; const v = Object.values(seen), l = v.reduce((a, x) => a + x[0], 0), t = v.reduce((a, x) => a + x[1], 0); $('vBar').style.width = (100 * l / t).toFixed(1) + '%'; } } });
+    // The voice model runs in a Web Worker so the page never freezes while it speaks.
+    const src = `let tts;
+self.onmessage = async e => {
+  const d = e.data;
+  try {
+    if (d.type === 'load') {
+      const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+      tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'wasm', progress_callback: p => { if (p.status === 'progress' && p.total) self.postMessage({ type: 'prog', file: p.file, loaded: p.loaded, total: p.total }); } });
+      self.postMessage({ type: 'ready' });
+    } else if (d.type === 'gen') {
+      const a = await tts.generate(d.text, { voice: d.voice, speed: d.speed });
+      const audio = new Float32Array(a.audio);
+      self.postMessage({ type: 'audio', id: d.id, audio, sr: a.sampling_rate }, [audio.buffer]);
+    }
+  } catch (err) { self.postMessage({ type: 'err', id: d.id, msg: String(err && err.message || err) }); }
+};`;
+    const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), { type: 'module' });
+    const seen = {}, jobs = {}; let nid = 0;
+    await new Promise((res, rej) => {
+      w.onmessage = e => {
+        const d = e.data;
+        if (d.type === 'prog') { seen[d.file] = [d.loaded, d.total]; const v = Object.values(seen), l = v.reduce((a, x) => a + x[0], 0), t = v.reduce((a, x) => a + x[1], 0); $('vBar').style.width = (100 * l / t).toFixed(1) + '%'; }
+        else if (d.type === 'ready') res();
+        else if (d.type === 'audio') { jobs[d.id].res({ audio: d.audio, sampling_rate: d.sr }); delete jobs[d.id]; }
+        else if (d.type === 'err') { if (d.id != null && jobs[d.id]) { jobs[d.id].rej(new Error(d.msg)); delete jobs[d.id]; } else rej(new Error(d.msg)); }
+      };
+      w.onerror = e => rej(new Error(e.message || 'voice worker failed'));
+      w.postMessage({ type: 'load' });
+    });
+    const m = { generate: (text, o) => new Promise((res, rej) => { const id = nid++; jobs[id] = { res, rej }; w.postMessage({ type: 'gen', id, text, voice: o.voice, speed: o.speed }); }) };
     tts = m; $('vBar').style.width = '100%'; $('vInfo').textContent = 'AI voice ready. It stays cached for next time.'; $('loadV').textContent = 'Voice loaded ✓'; tl = null; return m;
   })().catch(e => { console.error(e); ttsLoading = null; $('loadV').disabled = false; $('vInfo').textContent = 'Could not load the AI voice (' + e.message + '). You can still export a captions-only video.'; return null; });
   return ttsLoading;
@@ -243,7 +270,8 @@ function drawStill() { const segs = script(); let t = .3; const parts = segs.map
 // ---------- play / export ----------
 async function ensureTl() {
   if (tl) return tl; status(tts ? 'Generating the voice…' : 'Building the video (captions only – load the AI voice for narration)…');
-  tl = await build(p => { $('eBar').style.width = (p * 100).toFixed(0) + '%'; }); return tl;
+  const n = script().length;
+  tl = await build(p => { $('eBar').style.width = (p * 100).toFixed(0) + '%'; if (tts) status(`Generating the voice… line ${Math.min(n, Math.round(p * n) + 1)} of ${n} (first time takes a little longer)`); }); return tl;
 }
 function run(d, onEnd, rec) {
   actx = actx || new AudioContext(); const ab = actx.createBuffer(1, d.buf.length, SR); ab.copyToChannel(d.buf, 0);
